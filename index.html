@@ -315,6 +315,55 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
 .fab .icon{width:28px;height:28px}
 @media (min-width:900px){.fab{display:grid}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== Galería: miniaturas sin superposición ===== */
+.thumb{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));overflow:visible;margin-inline:0;padding:4px 0}.thumb{flex:none;min-width:0}}
+
+/* ===== Ahorro resaltado ===== */
+.pack .p{display:grid;justify-items:end;line-height:1.1}
+.pack .p s{font-size:.8rem;font-weight:600;color:var(--muted)}
+.save-chip{display:inline-block;margin-top:6px;background:var(--ok);color:#fff;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;line-height:1.4}
+.price-row s{color:#9BA6C4;font-size:1.1rem;font-weight:600}
+.hero .price-row .off{background:var(--accent);color:var(--ink);font-weight:800;font-size:.9rem;padding:4px 12px;border-radius:999px}
+.sum .save{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:var(--radius-sm);padding:10px 12px;color:var(--ok);font-weight:800}
+.sum .save b{background:var(--ok);color:#fff;border-radius:999px;padding:1px 9px;font-size:.85rem;margin-left:8px}
+
+/* ===== Botones bajo el header ===== */
+.trust{background:linear-gradient(180deg,var(--surface),var(--bg))}
+.trust .quick{padding:18px 0;gap:12px}
+.trust .quick li{display:block}
+@media (min-width:900px){.trust .quick{gap:16px}}
+.qb{position:relative;display:flex;align-items:center;gap:14px;height:100%;padding:14px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);overflow:hidden;box-shadow:0 1px 2px rgba(12,17,36,.05);transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.qb::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(200,249,74,.6),transparent);transform:skewX(-18deg);pointer-events:none}
+.qb:hover,.qb:focus-visible{transform:translateY(-4px);border-color:var(--ink);background:var(--accent-soft);box-shadow:0 12px 26px rgba(12,17,36,.14)}
+.qb:active{transform:translateY(-1px) scale(.98)}
+.qi{flex:none;width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--accent);display:grid;place-items:center;transition:transform .25s}
+.qb:hover .qi{transform:rotate(-8deg) scale(1.08)}
+.trust .qb .icon{width:26px;height:26px;color:inherit}
+.trust .qb b{font-size:.98rem}
+.trust .qb small{display:block;color:var(--muted)}
+.trust .q-wa{background:linear-gradient(135deg,#0B6B3A,#128C4B);border-color:#0B6B3A;color:#fff}
+.trust .q-wa small{color:#D8F5E4}
+.trust .q-wa .qi{background:#fff;color:#0B6B3A}
+.trust .q-wa:hover,.trust .q-wa:focus-visible{background:linear-gradient(135deg,#0A5E33,#0F7F43);border-color:#0A5E33}
+@media (max-width:639px){.qb{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}}
+@keyframes ringwa{0%{box-shadow:0 0 0 0 rgba(18,140,75,.55)}70%{box-shadow:0 0 0 14px rgba(18,140,75,0)}100%{box-shadow:0 0 0 0 rgba(18,140,75,0)}}
+@keyframes wig{0%,40%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(-6deg)}}
+@keyframes drive{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes zap{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
+@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:no-preference){
+  .q-cash .icon{animation:wig 3s infinite}
+  .q-ship .icon{animation:drive 1.8s ease-in-out infinite}
+  .q-fast .icon{animation:zap 1.6s ease-in-out infinite}
+  .q-wa .icon{animation:zap 2.2s ease-in-out infinite}
+  .trust .q-wa{animation:ringwa 2.2s infinite}
+  .qb::after{animation:sweep 5s infinite}
+  li:nth-child(2)>.qb::after{animation-delay:.6s}
+  li:nth-child(3)>.qb::after{animation-delay:1.2s}
+  li:nth-child(4)>.qb::after{animation-delay:1.8s}
+}
 </style>
 </head>
 <body>
@@ -382,13 +431,13 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
         <li><svg class="icon"><use href="#i-check"/></svg>Batería recargable por USB, cable incluido</li>
         <li><svg class="icon"><use href="#i-check"/></svg>Incluye control remoto · 3 colores, según disponibilidad</li>
       </ul>
-      <div class="price-row"><strong data-from>$69.900</strong><span>1 unidad</span></div>
+      <div class="price-row"><strong id="prTotal">$117.900</strong><s id="prOld">$139.800</s><span class="off" id="prOff">Ahorras $21.900 · 16% OFF</span><span id="prLbl">2 helicópteros</span></div>
 
       <fieldset class="packs">
         <legend>Elige tu pack</legend>
         <button type="button" class="pack" data-pack="1" aria-pressed="false"><span class="radio"></span><span><b>1 helicóptero</b><small>$69.900 c/u</small></span><span class="p">$69.900</span></button>
-        <button type="button" class="pack" data-pack="2" aria-pressed="true"><span class="tag">Recomendado</span><span class="radio"></span><span><b>2 helicópteros</b><small>$62.500 c/u · ahorras $14.800</small></span><span class="p">$125.000</span></button>
-        <button type="button" class="pack" data-pack="3" aria-pressed="false"><span class="tag save">Mejor precio</span><span class="radio"></span><span><b>3 helicópteros</b><small>$58.333 c/u · ahorras $34.700</small></span><span class="p">$175.000</span></button>
+        <button type="button" class="pack" data-pack="2" aria-pressed="true"><span class="tag">Recomendado</span><span class="radio"></span><span><b>2 helicópteros</b><small>$58.950 c/u</small><span class="save-chip">Ahorras $21.900 · 16% OFF</span></span><span class="p"><s>$139.800</s>$117.900</span></button>
+        <button type="button" class="pack" data-pack="3" aria-pressed="false"><span class="tag save">Mejor precio</span><span class="radio"></span><span><b>3 helicópteros</b><small>$54.967 c/u</small><span class="save-chip">Ahorras $44.800 · 21% OFF</span></span><span class="p"><s>$209.700</s>$164.900</span></button>
       </fieldset>
 
       <a class="btn block" href="#pedido">Pedir ahora y pagar al recibir <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -412,11 +461,11 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
   </div>
 </section>
 
-<div class="trust"><div class="wrap"><ul>
-  <li><svg class="icon"><use href="#i-cash"/></svg><span><b>Pago contra entrega</b><small>Pagas cuando lo tienes en casa</small></span></li>
-  <li><svg class="icon"><use href="#i-truck"/></svg><span><b>Envío gratis</b><small>A toda Colombia · 3 a 5 días hábiles</small></span></li>
-  <li><svg class="icon"><use href="#i-bolt"/></svg><span><b>Pedido en 1 minuto</b><small>Solo tus datos de entrega</small></span></li>
-  <li><svg class="icon"><use href="#i-chat"/></svg><span><b>Atención por WhatsApp</b><small>Te ayudamos con tu pedido</small></span></li>
+<div class="trust"><div class="wrap"><ul class="quick">
+  <li><a class="qb q-cash" href="#pedido"><span class="qi"><svg class="icon"><use href="#i-cash"/></svg></span><span class="qt"><b>Pago contra entrega</b><small>Pagas cuando lo tienes en casa</small></span></a></li>
+  <li><a class="qb q-ship" href="#pedido"><span class="qi"><svg class="icon"><use href="#i-truck"/></svg></span><span class="qt"><b>Envío gratis</b><small>A toda Colombia · 3 a 5 días hábiles</small></span></a></li>
+  <li><a class="qb q-fast" href="#pedido"><span class="qi"><svg class="icon"><use href="#i-bolt"/></svg></span><span class="qt"><b>Pedido en 1 minuto</b><small>Solo tus datos de entrega</small></span></a></li>
+  <li><a class="qb q-wa" href="#" id="waQuick" target="_blank" rel="noopener"><span class="qi"><svg class="icon"><use href="#i-chat"/></svg></span><span class="qt"><b>Atención por WhatsApp</b><small>Escríbenos al 311 314 8219</small></span></a></li>
 </ul></div></div>
 
 <section id="como-funciona" aria-labelledby="h-como">
@@ -535,8 +584,8 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
       <p class="form-note"><svg class="icon"><use href="#i-heli"/></svg>El color se asigna según la disponibilidad del momento.</p>
       <div class="sum" aria-live="polite">
         <div><span>Subtotal</span><span id="sumBase">$139.800</span></div>
-        <div class="save" id="sumSaveRow"><span>Descuento por pack</span><span id="sumSave">-$14.800</span></div>
-        <div class="tot"><span>Total a pagar al recibir</span><span id="sumTotal">$125.000</span></div>
+        <div class="save" id="sumSaveRow"><span>Te ahorras<b id="sumPct">16%</b></span><span id="sumSave">-$21.900</span></div>
+        <div class="tot"><span>Total a pagar al recibir</span><span id="sumTotal">$117.900</span></div>
       </div>
       <div class="field"><label for="f-name">Nombre completo</label><input id="f-name" name="name" autocomplete="name" placeholder="Ej: Laura Gómez"><span class="msg"></span></div>
       <div class="row2">
@@ -587,7 +636,7 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
         <p>Tienda online de juguetes voladores y gadgets en Colombia. Helicóptero a control remoto con sensor de proximidad, recargable por USB, con envío gratis y pago contra entrega.</p>
       </div>
       <div><h4>Navegación</h4><ul><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#videos">Videos</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
-      <div><h4>Compra segura</h4><ul><li>Pago contra entrega</li><li>Envío gratis a toda Colombia</li><li><a id="waFoot" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li></ul></div>
+      <div><h4>Compra segura</h4><ul><li>Pago contra entrega</li><li>Envío gratis a toda Colombia</li><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp 311 314 8219</a></li></ul></div>
     </div>
     <p class="legal">© <span id="yr">2026</span> Modo Tech. Todos los derechos reservados. Imágenes de referencia; el color y el empaque pueden variar. Los menores deben usar el producto con supervisión de un adulto.</p>
   </div>
@@ -596,13 +645,13 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
 <a class="fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <div class="t"><small id="stLabel">2 helicópteros</small><strong id="stTotal">$125.000</strong></div>
+  <div class="t"><small id="stLabel">2 helicópteros</small><strong id="stTotal">$117.900</strong></div>
   <a class="btn" href="#pedido" tabindex="-1">Pedir ahora</a>
 </div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Product","name":"Helicóptero a Control Remoto con Sensor de Proximidad","description":"Helicóptero de juguete a control remoto con sensor de proximidad infrarrojo, batería recargable por USB, control y cable incluidos. Disponible en rojo, amarillo y azul.","image":["https://TU-USUARIO.github.io/TU-REPO/img/helicoptero-rojo-sensor-proximidad.webp","https://TU-USUARIO.github.io/TU-REPO/img/helicoptero-amarillo-caja-control.webp","https://TU-USUARIO.github.io/TU-REPO/img/helicoptero-azul-control-usb.webp"],"brand":{"@type":"Brand","name":"Modo Tech"},"color":["Rojo","Amarillo","Azul"],"offers":{"@type":"AggregateOffer","priceCurrency":"COP","lowPrice":"58333","highPrice":"69900","offerCount":"3","availability":"https://schema.org/InStock","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}},"itemCondition":"https://schema.org/NewCondition","url":"https://TU-USUARIO.github.io/TU-REPO/"}},
+{"@type":"Product","name":"Helicóptero a Control Remoto con Sensor de Proximidad","description":"Helicóptero de juguete a control remoto con sensor de proximidad infrarrojo, batería recargable por USB, control y cable incluidos. Disponible en rojo, amarillo y azul.","image":["https://TU-USUARIO.github.io/TU-REPO/img/helicoptero-rojo-sensor-proximidad.webp","https://TU-USUARIO.github.io/TU-REPO/img/helicoptero-amarillo-caja-control.webp","https://TU-USUARIO.github.io/TU-REPO/img/helicoptero-azul-control-usb.webp"],"brand":{"@type":"Brand","name":"Modo Tech"},"color":["Rojo","Amarillo","Azul"],"offers":{"@type":"AggregateOffer","priceCurrency":"COP","lowPrice":"54967","highPrice":"69900","offerCount":"3","availability":"https://schema.org/InStock","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}},"itemCondition":"https://schema.org/NewCondition","url":"https://TU-USUARIO.github.io/TU-REPO/"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cómo funciona el sensor de proximidad?","acceptedAnswer":{"@type":"Answer","text":"El helicóptero tiene un sensor infrarrojo en la parte inferior. Cuando acercas la mano, detecta la distancia y se eleva; cuando la alejas, desciende. También puedes dirigirlo con el control remoto incluido."}},
 {"@type":"Question","name":"¿Cómo se carga y qué incluye?","acceptedAnswer":{"@type":"Answer","text":"Se carga con el cable USB incluido. La caja trae el helicóptero, el control remoto y el cable de carga."}},
@@ -616,10 +665,10 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
 <script>
 (function(){
   /* ====== CONFIGURA AQUÍ ====== */
-  var WHATSAPP = "573000000000";   // tu número con 57 y sin + ni espacios
+  var WHATSAPP = "573113148219";   // tu número con 57 y sin + ni espacios
   var BRAND = "Modo Tech";
   /* ============================ */
-  var PACKS = {1:{n:1,label:"1 helicóptero",price:69900},2:{n:2,label:"2 helicópteros",price:125000},3:{n:3,label:"3 helicópteros",price:175000}};
+  var PACKS = {1:{n:1,label:"1 helicóptero",price:69900},2:{n:2,label:"2 helicópteros",price:117900},3:{n:3,label:"3 helicópteros",price:164900}};
   var UNIT = 69900;
   var state = {pack:2};
   var $ = function(s,r){return (r||document).querySelector(s)};
@@ -651,6 +700,11 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
     $("#sumSave").textContent = "-"+money(save);
     $("#sumSaveRow").style.display = save>0 ? "" : "none";
     $("#sumTotal").textContent = money(pk.price);
+    var pct = base>0 ? Math.round(save/base*100) : 0;
+    $("#sumPct").textContent = pct+"%";
+    $("#prTotal").textContent = money(pk.price); $("#prOld").textContent = money(base);
+    $("#prOff").textContent = "Ahorras "+money(save)+" · "+pct+"% OFF"; $("#prLbl").textContent = pk.label;
+    $("#prOld").hidden = $("#prOff").hidden = save<=0;
     $("#stLabel").textContent = pk.label; $("#stTotal").textContent = money(pk.price);
     updateLink();
   }
@@ -712,7 +766,7 @@ footer{background:var(--ink);color:#AEB7D0;padding-block:44px 120px;font-size:.9
 
   /* Enlaces generales de WhatsApp */
   var hello = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hola "+BRAND+", quiero información del helicóptero con sensor de proximidad.");
-  $("#waFab").href = hello; $("#waFoot").href = hello;
+  $("#waFab").href = hello; $("#waQuick").href = hello; $("#waFoot").href = hello;
 
   /* Barra fija móvil */
   var sticky = $("#sticky"), buy = $("#comprar"), order = $("#pedido"), heroOut = false, orderIn = false;
